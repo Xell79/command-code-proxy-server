@@ -1,0 +1,140 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C-ABI / shared library build artifacts.
+# Do not ignore *.h: this tree has no generated headers, and a
+# blanket rule would hide a legitimate public header.
+*.so
+*.dylib
+*.dll
+*.a
+*.o
+# Go build binaries and local release outputs.
+# Do not ignore source, systemd units, or *.example files.
+command-code-proxy
+command-code-proxy-server
+command-code-proxy-arm64
+*.exe
+task-id-sanitize
+task-id-sanitize-v*
+
+# Virtual environments.
+# Do not ignore include/: that name is also a public header tree.
+# bin/ stays ignored because release binaries are built there.
+.envrc
+.venv/
+venv/
+env/
+ENV/
+share/
+lib/
+lib64/
+etc/
+bin/
+
+# Secrets / local env.
+# Ignore env variants, but keep tracked examples.
+# A new rule does not remove a file already in git history.
+.env
+.env.*
+!.env.example
+!.env*.example
+*.env
+!.env.example
+*.pem
+*.key
+*.crt
+id_rsa
+id_ed25519
+*.p12
+*.pfx
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+db.sqlite3-journal
+
+# Logs
+*.log
+logs/
+*.out
+*.err
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+
+# Go test / coverage / profiles
+*.test
+*.out
+*.prof
+coverage.out
+coverage.html
+*.coverprofile
+vendor/
+go.work
+go.work.sum
+
+# Type check / lint
+.mypy_cache/
+.pyre/
+.pytype/
+.ruff_cache/
+.rumdl_cache/
+
+# Build / packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+pip-wheel-metadata/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editors / local agent state.
+# Ignore local plans and indexes, not release or config sources.
+.idea/
+.vscode/
+.zed/
+.claude/
+.drafts/
+.kilo/
+.kilocode/
+.opencode/
+.codegraph/
+node_modules/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local agent ignore aliases (symlinks to .gitignore)
+.aiignore
+.clineignore
+.cursorignore
+.gooseignore
+.kilocodeignore
+.opencodeignore
+
+# Project-specific
+.aider*
+.goosehints
+session_name.session
+*.session
+scraper_env/
+scraper/raw/
+user_data/data/*
+!user_data/data/signals.csv
+user_data/backtest_results/
+user_data/plot/
+user_data/hyperopt_results/

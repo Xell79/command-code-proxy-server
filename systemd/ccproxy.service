@@ -1,0 +1,26 @@
+[Unit]
+Description=CommandCode Proxy Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ccproxy
+Group=ccproxy
+WorkingDirectory=/opt/ccproxy
+# Bind to local interface (or specify your internal VPN/overlay IP).
+# Upstream auth uses the client Authorization / x-api-key header.
+# Do not set COMMAND_CODE_API_KEY here: a server key overrides the client key.
+ExecStart=/opt/ccproxy/command-code-proxy -host 127.0.0.1 -port 8327
+Restart=always
+RestartSec=2
+# SIGTERM starts the process drain (30s). Stay above that budget so systemd
+# does not SIGKILL while Shutdown is still waiting.
+KillSignal=SIGTERM
+TimeoutStopSec=40s
+MemoryMax=128M
+LimitNOFILE=4096
+Environment=GOMAXPROCS=1
+
+[Install]
+WantedBy=multi-user.target
